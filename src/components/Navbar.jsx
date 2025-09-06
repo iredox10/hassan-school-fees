@@ -26,7 +26,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex items-center space-x-2">
             <FiBookOpen className="h-8 w-8 text-white" />
-            <span className="text-white text-xl font-bold">Naija School Fees</span>
+            <span className="text-white text-xl font-bold">Best Academy</span>
           </div>
 
           {/* Navigation Links */}

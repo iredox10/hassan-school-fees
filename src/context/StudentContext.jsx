@@ -124,6 +124,26 @@ export const StudentProvider = ({ children }) => {
     setPayments([...payments, newPayment]);
   };
 
+  const updatePayment = (id, updatedData) => {
+    const now = new Date();
+    const originalPayment = payments.find(p => p.id === id);
+
+    const newPayment = {
+      ...originalPayment,
+      ...updatedData,
+      id: Math.max(...payments.map(p => p.id), 0) + 1,
+      updatedAt: now.toISOString(),
+      originalPaymentId: id,
+      notes: `Updated from ₦${originalPayment.amount} on ${now.toLocaleDateString()}`
+    };
+
+    setPayments(payments.map(p => 
+      p.id === id 
+        ? { ...p, status: 'voided', voidedAt: now.toISOString(), notes: `Voided and replaced by payment #${newPayment.id}` } 
+        : p
+    ).concat(newPayment));
+  };
+
   const getStudentPayments = (studentId) => {
     return payments.filter(payment => payment.studentId === studentId);
   };
@@ -157,6 +177,7 @@ export const StudentProvider = ({ children }) => {
     updateStudent,
     deleteStudent,
     addPayment,
+    updatePayment,
     getStudentPayments,
     getStudentBalance,
     getScholarshipById,
