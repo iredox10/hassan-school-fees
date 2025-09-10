@@ -169,25 +169,33 @@ const Reports = () => {
         {/* Fee Collection by Month */}
         <div className="bg-white rounded-lg shadow p-6">
           <h3 className="text-lg font-semibold mb-4">Fee Collection by Month</h3>
-          <Line data={feeCollectionData} options={{ responsive: true, maintainAspectRatio: false }} height={300} />
+          <div className="h-72">
+            <Line data={feeCollectionData} options={{ responsive: true, maintainAspectRatio: false }} />
+          </div>
         </div>
 
         {/* Scholarship Distribution */}
         <div className="bg-white rounded-lg shadow p-6">
           <h3 className="text-lg font-semibold mb-4">Scholarship Distribution</h3>
-          <Pie data={scholarshipDistributionData} options={{ responsive: true, maintainAspectRatio: false }} height={300} />
+          <div className="h-72">
+            <Pie data={scholarshipDistributionData} options={{ responsive: true, maintainAspectRatio: false }} />
+          </div>
         </div>
 
         {/* Payment Methods */}
         <div className="bg-white rounded-lg shadow p-6">
           <h3 className="text-lg font-semibold mb-4">Payment Methods</h3>
-          <Bar data={paymentMethodsData} options={{ responsive: true, maintainAspectRatio: false, indexAxis: 'y' }} height={300} />
+          <div className="h-72">
+            <Bar data={paymentMethodsData} options={{ responsive: true, maintainAspectRatio: false, indexAxis: 'y' }} />
+          </div>
         </div>
 
         {/* Overdue Payments */}
         <div className="bg-white rounded-lg shadow p-6">
           <h3 className="text-lg font-semibold mb-4">Financial Overview</h3>
-          <Pie data={overdueData} options={{ responsive: true, maintainAspectRatio: false }} height={300} />
+          <div className="h-72">
+            <Pie data={overdueData} options={{ responsive: true, maintainAspectRatio: false }} />
+          </div>
         </div>
       </div>
 
